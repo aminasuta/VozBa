@@ -537,6 +537,162 @@ namespace Market.Infrastructure.Migrations
                     b.ToTable("RefreshTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Railway.StationEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("Latitude")
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
+
+                    b.Property<decimal>("Longitude")
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("Stations", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            City = "Sarajevo",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            Latitude = 43.860600m,
+                            Longitude = 18.398500m,
+                            Name = "Sarajevo"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            City = "Visoko",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            Latitude = 43.988600m,
+                            Longitude = 18.178500m,
+                            Name = "Visoko"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            City = "Kakanj",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            Latitude = 44.129000m,
+                            Longitude = 18.122800m,
+                            Name = "Kakanj"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            City = "Zenica",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            Latitude = 44.201900m,
+                            Longitude = 17.908700m,
+                            Name = "Zenica"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            City = "Zavidovići",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            Latitude = 44.445800m,
+                            Longitude = 18.150000m,
+                            Name = "Zavidovići"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            City = "Maglaj",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            Latitude = 44.546500m,
+                            Longitude = 18.101800m,
+                            Name = "Maglaj"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            City = "Doboj",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            Latitude = 44.731200m,
+                            Longitude = 18.085800m,
+                            Name = "Doboj"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            City = "Konjic",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            Latitude = 43.652400m,
+                            Longitude = 17.961600m,
+                            Name = "Konjic"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            City = "Jablanica",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            Latitude = 43.660000m,
+                            Longitude = 17.761000m,
+                            Name = "Jablanica"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            City = "Mostar",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            Latitude = 43.343600m,
+                            Longitude = 17.812400m,
+                            Name = "Mostar"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            City = "Čapljina",
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsDeleted = false,
+                            Latitude = 43.120900m,
+                            Longitude = 17.684700m,
+                            Name = "Čapljina"
+                        });
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Sales.OrderEntity", b =>
                 {
                     b.Property<int>("Id")

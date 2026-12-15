@@ -1,4 +1,5 @@
 ﻿using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Railway;
 
 namespace Market.Infrastructure.Database.Seeders;
 
@@ -15,6 +16,23 @@ public static class StaticDataSeeder
     public static void Seed(ModelBuilder modelBuilder)
     {
         SeedCurrencies(modelBuilder);
+        SeedStations(modelBuilder);
+    }
+
+    private static void SeedStations(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<StationEntity>().HasData(
+           new StationEntity { Id = 1, Name = "Sarajevo", City = "Sarajevo", Latitude = 43.860600m, Longitude = 18.398500m, CreatedAtUtc = SeedDateUtc },
+           new StationEntity { Id = 2, Name = "Visoko", City = "Visoko", Latitude = 43.988600m, Longitude = 18.178500m, CreatedAtUtc = SeedDateUtc },
+           new StationEntity { Id = 3, Name = "Kakanj", City = "Kakanj", Latitude = 44.129000m, Longitude = 18.122800m, CreatedAtUtc = SeedDateUtc },
+           new StationEntity { Id = 4, Name = "Zenica", City = "Zenica", Latitude = 44.201900m, Longitude = 17.908700m, CreatedAtUtc = SeedDateUtc },
+           new StationEntity { Id = 5, Name = "Zavidovići", City = "Zavidovići", Latitude = 44.445800m, Longitude = 18.150000m, CreatedAtUtc = SeedDateUtc },
+           new StationEntity { Id = 6, Name = "Maglaj", City = "Maglaj", Latitude = 44.546500m, Longitude = 18.101800m, CreatedAtUtc = SeedDateUtc },
+           new StationEntity { Id = 7, Name = "Doboj", City = "Doboj", Latitude = 44.731200m, Longitude = 18.085800m, CreatedAtUtc = SeedDateUtc },
+           new StationEntity { Id = 8, Name = "Konjic", City = "Konjic", Latitude = 43.652400m, Longitude = 17.961600m, CreatedAtUtc = SeedDateUtc },
+           new StationEntity { Id = 9, Name = "Jablanica", City = "Jablanica", Latitude = 43.660000m, Longitude = 17.761000m, CreatedAtUtc = SeedDateUtc },
+           new StationEntity { Id = 10, Name = "Mostar", City = "Mostar", Latitude = 43.343600m, Longitude = 17.812400m, CreatedAtUtc = SeedDateUtc },
+           new StationEntity { Id = 11, Name = "Čapljina", City = "Čapljina", Latitude = 43.120900m, Longitude = 17.684700m, CreatedAtUtc = SeedDateUtc });
     }
 
     /// <summary>
