@@ -1,4 +1,5 @@
 ﻿using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Railway;
 using Market.Domain.Entities.Sales;
 
 namespace Market.Application.Abstractions;
@@ -15,6 +16,7 @@ public interface IAppDbContext
 
     DbSet<OrderEntity> Orders{ get; }
     DbSet<OrderItemEntity> OrderItems { get; }
+    DbSet<StationEntity> Stations { get; }
 
     DbSet<CurrencyEntity> Currencies { get; }
     DbSet<ExchangeRateEntity> ExchangeRates { get; }
