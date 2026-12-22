@@ -537,6 +537,62 @@ namespace Market.Infrastructure.Migrations
                     b.ToTable("RefreshTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Railway.AppSettingsEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CancellationDeadlineHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CheckInClosesHoursBeforeDeparture")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CheckInOpensHoursBeforeDeparture")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DefaultCurrencyId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MaxTicketsPerPurchase")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("RefundPercentage")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DefaultCurrencyId");
+
+                    b.ToTable("AppSettings", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CancellationDeadlineHours = 12,
+                            CheckInClosesHoursBeforeDeparture = 1,
+                            CheckInOpensHoursBeforeDeparture = 24,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DefaultCurrencyId = 1,
+                            IsDeleted = false,
+                            MaxTicketsPerPurchase = 5,
+                            RefundPercentage = 80
+                        });
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Railway.StationEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -858,6 +914,17 @@ namespace Market.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Market.Domain.Entities.Railway.AppSettingsEntity", b =>
+                {
+                    b.HasOne("Market.Domain.Entities.Finance.CurrencyEntity", "DefaultCurrency")
+                        .WithMany()
+                        .HasForeignKey("DefaultCurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DefaultCurrency");
                 });
 
             modelBuilder.Entity("Market.Domain.Entities.Sales.OrderEntity", b =>

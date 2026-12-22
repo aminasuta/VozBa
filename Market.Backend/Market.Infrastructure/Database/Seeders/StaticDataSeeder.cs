@@ -17,6 +17,23 @@ public static class StaticDataSeeder
     {
         SeedCurrencies(modelBuilder);
         SeedStations(modelBuilder);
+        SeedAppSettings(modelBuilder);
+    }
+
+    private static void SeedAppSettings(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<AppSettingsEntity>().HasData(
+            new AppSettingsEntity
+            {
+                Id = AppSettingsEntity.SingletonId,
+                CheckInOpensHoursBeforeDeparture = 24,
+                CheckInClosesHoursBeforeDeparture = 1,
+                CancellationDeadlineHours = 12,
+                RefundPercentage = 80,
+                MaxTicketsPerPurchase = 5,
+                DefaultCurrencyId = 1, // BAM (see SeedCurrencies)
+                CreatedAtUtc = SeedDateUtc
+            });
     }
 
     private static void SeedStations(ModelBuilder modelBuilder)
