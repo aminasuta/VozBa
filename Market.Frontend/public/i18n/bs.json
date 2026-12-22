@@ -237,8 +237,26 @@
     }
   },
   "ADMIN_SETTINGS": {
-    "TITLE": "Postavke",
-    "EMPTY": "Ovdje dolaze postavke aplikacije (npr. podaci o firmi, podrazumijevana valuta, pravila poslovanja). Lični podaci i lozinka su na stranici „Moj profil”."
+    "TITLE": "Postavke aplikacije",
+    "SUBTITLE": "Pravila po kojima rade check-in, otkazivanje karata i kupovina.",
+    "SECTION_CHECKIN": "Check-in",
+    "SECTION_CANCELLATION": "Otkazivanje i povrat novca",
+    "SECTION_PURCHASE": "Kupovina",
+    "CHECKIN_OPENS": "Check-in se otvara (sati prije polaska)",
+    "CHECKIN_CLOSES": "Check-in se zatvara (sati prije polaska)",
+    "HINT_CLOSES": "Manje od vremena otvaranja",
+    "CANCELLATION_DEADLINE": "Rok za otkazivanje uz povrat (sati prije polaska)",
+    "REFUND_PERCENTAGE": "Procenat povrata",
+    "MAX_TICKETS": "Najveći broj karata po kupovini",
+    "DEFAULT_CURRENCY": "Zadana valuta",
+    "SAVE": "Spremi postavke",
+    "UNDO": "Poništi izmjene",
+    "LOADING": "Učitavanje postavki...",
+    "SAVED": "Postavke su spremljene.",
+    "ERROR_LOAD": "Postavke nije moguće učitati.",
+    "ERRORS": {
+      "CLOSES_AFTER_OPENS": "Check-in se mora zatvoriti bliže polasku nego što se otvara."
+    }
   },
   "PRODUCT_CATEGORIES": {
     "TITLE": "Kategorije Proizvoda",

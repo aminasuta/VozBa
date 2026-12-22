@@ -3,10 +3,106 @@
     <mat-card-header>
       <mat-icon mat-card-avatar class="avatar-icon">settings</mat-icon>
       <mat-card-title>{{ 'ADMIN_SETTINGS.TITLE' | translate }}</mat-card-title>
+      <mat-card-subtitle>{{ 'ADMIN_SETTINGS.SUBTITLE' | translate }}</mat-card-subtitle>
     </mat-card-header>
 
     <mat-card-content>
-      <p>{{ 'ADMIN_SETTINGS.EMPTY' | translate }}</p>
+      <!-- General error (load failed or backend message) -->
+      @if (errorMessage) {
+      <div class="error-banner">
+        <mat-icon>error</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+      }
+
+      @if (isLoading && !isLoaded) {
+      <div class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>{{ 'ADMIN_SETTINGS.LOADING' | translate }}</p>
+      </div>
+      }
+
+      @if (isLoaded) {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" id="settings-form">
+
+        <!-- Check-in -->
+        <h3 class="section-title">{{ 'ADMIN_SETTINGS.SECTION_CHECKIN' | translate }}</h3>
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ADMIN_SETTINGS.CHECKIN_OPENS' | translate }}</mat-label>
+            <input matInput type="number" formControlName="checkInOpensHoursBeforeDeparture" />
+            <mat-hint>1 – {{ maxHours }} h</mat-hint>
+            <mat-error><app-fit-field-error [control]="form.controls.checkInOpensHoursBeforeDeparture" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ADMIN_SETTINGS.CHECKIN_CLOSES' | translate }}</mat-label>
+            <input matInput type="number" formControlName="checkInClosesHoursBeforeDeparture" />
+            <mat-hint>{{ 'ADMIN_SETTINGS.HINT_CLOSES' | translate }}</mat-hint>
+            <mat-error>
+              <app-fit-field-error [control]="form.controls.checkInClosesHoursBeforeDeparture"
+                                   [messages]="{ closesAfterOpens: 'ADMIN_SETTINGS.ERRORS.CLOSES_AFTER_OPENS' }" />
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Cancellation and refund -->
+        <h3 class="section-title">{{ 'ADMIN_SETTINGS.SECTION_CANCELLATION' | translate }}</h3>
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ADMIN_SETTINGS.CANCELLATION_DEADLINE' | translate }}</mat-label>
+            <input matInput type="number" formControlName="cancellationDeadlineHours" />
+            <mat-hint>0 – {{ maxHours }} h</mat-hint>
+            <mat-error><app-fit-field-error [control]="form.controls.cancellationDeadlineHours" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ADMIN_SETTINGS.REFUND_PERCENTAGE' | translate }}</mat-label>
+            <input matInput type="number" formControlName="refundPercentage" />
+            <span matTextSuffix>%</span>
+            <mat-hint>0 – 100</mat-hint>
+            <mat-error><app-fit-field-error [control]="form.controls.refundPercentage" /></mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Purchase -->
+        <h3 class="section-title">{{ 'ADMIN_SETTINGS.SECTION_PURCHASE' | translate }}</h3>
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ADMIN_SETTINGS.MAX_TICKETS' | translate }}</mat-label>
+            <input matInput type="number" formControlName="maxTicketsPerPurchase" />
+            <mat-hint>1 – {{ maxTickets }}</mat-hint>
+            <mat-error><app-fit-field-error [control]="form.controls.maxTicketsPerPurchase" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ADMIN_SETTINGS.DEFAULT_CURRENCY' | translate }}</mat-label>
+            <mat-select formControlName="defaultCurrencyCode">
+              @for (c of currencies; track c.code) {
+              <mat-option [value]="c.code">{{ c.code }} – {{ c.name }}</mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.defaultCurrencyCode" /></mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="actions">
+          <button mat-button type="button" (click)="load()" [disabled]="isLoading || form.pristine">
+            <mat-icon>undo</mat-icon>
+            {{ 'ADMIN_SETTINGS.UNDO' | translate }}
+          </button>
+
+          <button mat-raised-button color="primary" type="submit" [disabled]="isLoading || form.pristine">
+            @if (isLoading) {
+            <mat-spinner diameter="20"></mat-spinner>
+            } @else {
+            <mat-icon>save</mat-icon>
+            }
+            {{ 'ADMIN_SETTINGS.SAVE' | translate }}
+          </button>
+        </div>
+      </form>
+      }
     </mat-card-content>
   </mat-card>
 </div>

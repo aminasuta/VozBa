@@ -13,7 +13,7 @@ Angular 21 aplikacija (NgModules, Angular Material, ngx-translate). Pokretanje, 
 | `npm run watch` | development build uz praćenje izmjena |
 
 Starter nema podešen test runner (`npm test` ne postoji).
-
+ 
 ## Struktura `src/app`
 
 | Folder | Sadržaj |

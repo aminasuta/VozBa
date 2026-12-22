@@ -237,8 +237,26 @@
     }
   },
   "ADMIN_SETTINGS": {
-    "TITLE": "Settings",
-    "EMPTY": "Application settings go here (e.g. company details, default currency, business rules). Personal data and password are on the “My profile” page."
+    "TITLE": "Application settings",
+    "SUBTITLE": "Rules for check-in, ticket cancellation and purchase.",
+    "SECTION_CHECKIN": "Check-in",
+    "SECTION_CANCELLATION": "Cancellation and refund",
+    "SECTION_PURCHASE": "Purchase",
+    "CHECKIN_OPENS": "Check-in opens (hours before departure)",
+    "CHECKIN_CLOSES": "Check-in closes (hours before departure)",
+    "HINT_CLOSES": "Less than the opening time",
+    "CANCELLATION_DEADLINE": "Refundable cancellation deadline (hours before departure)",
+    "REFUND_PERCENTAGE": "Refund percentage",
+    "MAX_TICKETS": "Maximum tickets per purchase",
+    "DEFAULT_CURRENCY": "Default currency",
+    "SAVE": "Save settings",
+    "UNDO": "Undo changes",
+    "LOADING": "Loading settings...",
+    "SAVED": "Settings saved.",
+    "ERROR_LOAD": "Settings could not be loaded.",
+    "ERRORS": {
+      "CLOSES_AFTER_OPENS": "Check-in must close closer to departure than it opens."
+    }
   },
   "PRODUCT_CATEGORIES": {
     "TITLE": "Product Categories",
