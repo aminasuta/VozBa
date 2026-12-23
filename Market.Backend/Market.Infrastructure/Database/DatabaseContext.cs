@@ -18,6 +18,8 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<OrderItemEntity> OrderItems => Set<OrderItemEntity>();
     public DbSet<StationEntity> Stations => Set<StationEntity>();
     public DbSet<TrainEntity> Trains => Set<TrainEntity>();
+    public DbSet<WagonEntity> Wagons => Set<WagonEntity>();
+    public DbSet<SeatEntity> Seats => Set<SeatEntity>();
     public DbSet<AppSettingsEntity> AppSettings => Set<AppSettingsEntity>();
     public DbSet<CurrencyEntity> Currencies => Set<CurrencyEntity>();
     public DbSet<ExchangeRateEntity> ExchangeRates => Set<ExchangeRateEntity>();

@@ -8,13 +8,13 @@ public sealed class ListStationsQueryHandler(IAppDbContext ctx)
     {
         var q = ctx.Stations.AsNoTracking();
 
-        // Filter by station name or city
+   
         if (!string.IsNullOrWhiteSpace(request.Search))
         {
             q = q.Where(x => x.Name.Contains(request.Search) || x.City.Contains(request.Search));
         }
 
-        // ThenBy(Id) keeps the order stable for paging
+     
         var projected = q.OrderBy(x => x.Name)
             .ThenBy(x => x.Id)
             .Select(x => new ListStationsQueryDto

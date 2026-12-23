@@ -9,6 +9,10 @@ public sealed class DeleteTrainCommandHandler(IAppDbContext ctx)
 
         if (train is null)
             throw new MarketNotFoundException("Voz nije pronađen.");
+       
+        bool hasWagons = await ctx.Wagons.AnyAsync(x => x.TrainId == request.Id, ct);
+        if (hasWagons)
+            throw new MarketConflictException("Voz ima vagone. Prvo obrišite vagone.");
 
         ctx.Trains.Remove(train);
         await ctx.SaveChangesAsync(ct);
