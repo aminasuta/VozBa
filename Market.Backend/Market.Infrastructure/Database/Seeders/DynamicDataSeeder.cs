@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using Market.Domain.Entities.Catalog;
+﻿using Market.Domain.Entities.Catalog;
 using Market.Domain.Entities.Finance;
-using Market.Domain.Entities.Sales;
 using Market.Domain.Entities.Identity;
+using Market.Domain.Entities.Railway;
+using Market.Domain.Entities.Sales;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace Market.Infrastructure.Database.Seeders;
 
@@ -35,6 +36,7 @@ public static class DynamicDataSeeder
         await SeedOrdersAsync(context);
         await SeedPromotionsAsync(context);
         await SeedExchangeRatesAsync(context);
+        await SeedTrainsAsync(context);
     }
 
     private static async Task SeedProductCategoriesAsync(DatabaseContext context)
@@ -75,6 +77,21 @@ public static class DynamicDataSeeder
             );
             await context.SaveChangesAsync();
             Console.WriteLine("✅ Dynamic seed: product categories added.");
+        }
+    }
+    private static async Task SeedTrainsAsync(DatabaseContext context)
+    {
+        if (!await context.Trains.AnyAsync())
+        {
+            context.Trains.AddRange(
+                new TrainEntity { Number = "IC 401", Name = "Sarajevo – Mostar", CreatedAtUtc = DateTime.UtcNow },
+                new TrainEntity { Number = "IC 402", Name = "Mostar – Sarajevo", CreatedAtUtc = DateTime.UtcNow },
+                new TrainEntity { Number = "R 1501", Name = "Sarajevo – Doboj", CreatedAtUtc = DateTime.UtcNow },
+                new TrainEntity { Number = "R 1502", Name = "Doboj – Sarajevo", CreatedAtUtc = DateTime.UtcNow },
+                new TrainEntity { Number = "R 2201", Name = "Zenica – Čapljina", CreatedAtUtc = DateTime.UtcNow }
+            );
+            await context.SaveChangesAsync();
+            Console.WriteLine("✅ Dynamic seed: trains added.");
         }
     }
 

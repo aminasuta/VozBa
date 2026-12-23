@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-
+import { TrainsComponent } from './railway/trains/trains.component';
 import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
 import { ProductsComponent } from './catalogs/products/products.component';
 import { ProductsAddComponent } from './catalogs/products/products-add/products-add.component';
@@ -71,7 +71,11 @@ const routes: Routes = [
         path: 'exchange-rates',
         component: ExchangeRatesComponent,
       },
-
+      // RAILWAY
+      {
+        path: 'trains',
+        component: TrainsComponent,
+      },
       // POSTAVKE APLIKACIJE (prazna stranica – ovdje idu postavke vaše aplikacije)
       {
         path: 'settings',

@@ -233,7 +233,48 @@
       "MY_PROFILE": "Moj profil",
       "LOGOUT": "Odjava",
       "PROMOTIONS": "Promocije",
-      "EXCHANGE_RATES": "Kursna lista"
+      "EXCHANGE_RATES": "Kursna lista",
+      "RAILWAY": "ŽELJEZNICA",
+      "TRAINS": "Vozovi"
+
+    }
+  },
+  "TRAINS": {
+    "TITLE": "Vozovi",
+    "SEARCH_PLACEHOLDER": "Pretraga",
+    "SEARCH_INPUT_PLACEHOLDER": "Broj ili naziv voza (Enter)",
+    "NEW_TRAIN": "Novi voz",
+    "LOADING": "Učitavanje vozova...",
+    "NO_DATA": "Nema unesenih vozova.",
+    "NO_DATA_FILTER": "Nema vozova za zadanu pretragu.",
+    "TABLE": {
+      "NUMBER": "Broj voza",
+      "NAME": "Naziv",
+      "ACTIONS": "Akcije"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Uredi voz",
+      "DELETE_TOOLTIP": "Obriši voz"
+    },
+    "FORM": {
+      "CREATE_TITLE": "Novi voz",
+      "EDIT_TITLE": "Uredi voz",
+      "NUMBER": "Broj voza",
+      "NUMBER_PLACEHOLDER": "npr. IC 401",
+      "NAME": "Naziv",
+      "NAME_PLACEHOLDER": "npr. Sarajevo – Mostar",
+      "LOADING": "Učitavanje...",
+      "CANCEL": "Otkaži",
+      "SAVE": "Sačuvaj",
+      "UPDATE": "Spremi izmjene"
+    },
+    "MESSAGES": {
+      "CREATED": "Voz je dodan.",
+      "UPDATED": "Voz je izmijenjen.",
+      "DELETED": "Voz {{number}} je obrisan.",
+      "ERROR_LOAD_LIST": "Vozove nije moguće učitati.",
+      "ERROR_LOAD": "Voz nije moguće učitati.",
+      "ERROR_DELETE": "Voz nije moguće obrisati."
     }
   },
   "ADMIN_SETTINGS": {

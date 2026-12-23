@@ -233,7 +233,47 @@
       "MY_PROFILE": "My profile",
       "LOGOUT": "Logout",
       "PROMOTIONS": "Promotions",
-      "EXCHANGE_RATES": "Exchange rates"
+      "EXCHANGE_RATES": "Exchange rates",
+      "RAILWAY": "RAILWAY",
+      "TRAINS": "Trains"
+    }
+  },
+  "TRAINS": {
+    "TITLE": "Trains",
+    "SEARCH_PLACEHOLDER": "Search",
+    "SEARCH_INPUT_PLACEHOLDER": "Train number or name (Enter)",
+    "NEW_TRAIN": "New train",
+    "LOADING": "Loading trains...",
+    "NO_DATA": "No trains yet.",
+    "NO_DATA_FILTER": "No trains match the search.",
+    "TABLE": {
+      "NUMBER": "Train number",
+      "NAME": "Name",
+      "ACTIONS": "Actions"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Edit train",
+      "DELETE_TOOLTIP": "Delete train"
+    },
+    "FORM": {
+      "CREATE_TITLE": "New train",
+      "EDIT_TITLE": "Edit train",
+      "NUMBER": "Train number",
+      "NUMBER_PLACEHOLDER": "e.g. IC 401",
+      "NAME": "Name",
+      "NAME_PLACEHOLDER": "e.g. Sarajevo – Mostar",
+      "LOADING": "Loading...",
+      "CANCEL": "Cancel",
+      "SAVE": "Save",
+      "UPDATE": "Save changes"
+    },
+    "MESSAGES": {
+      "CREATED": "Train added.",
+      "UPDATED": "Train updated.",
+      "DELETED": "Train {{number}} deleted.",
+      "ERROR_LOAD_LIST": "Trains could not be loaded.",
+      "ERROR_LOAD": "Train could not be loaded.",
+      "ERROR_DELETE": "Train could not be deleted."
     }
   },
   "ADMIN_SETTINGS": {
