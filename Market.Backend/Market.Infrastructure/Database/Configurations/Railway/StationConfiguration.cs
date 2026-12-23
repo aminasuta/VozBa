@@ -19,7 +19,7 @@ public class StationConfiguration : IEntityTypeConfiguration<StationEntity>
         builder.Property(x => x.Latitude).HasPrecision(9, 6);
         builder.Property(x => x.Longitude).HasPrecision(9, 6);
 
-        // Station names are unique among non-deleted rows (soft delete)
+
         builder.HasIndex(x => x.Name)
             .IsUnique()
             .HasFilter("[IsDeleted] = 0");

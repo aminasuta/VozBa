@@ -19,7 +19,7 @@ public class AppSettingsEntity : BaseEntity
 
     public static class Constraints
     {
-        public const int MaxHoursBeforeDeparture = 168; // 7 days
+        public const int MaxHoursBeforeDeparture = 168; 
         public const int MaxTicketsPerPurchase = 10;
     }
 }
