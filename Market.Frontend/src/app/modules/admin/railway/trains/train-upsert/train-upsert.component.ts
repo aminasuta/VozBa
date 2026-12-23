@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
 import { TrainsApiService } from '../../../../../api-services/trains/trains-api.service';
 import { GetTrainByIdQueryDto, UpsertTrainCommand } from '../../../../../api-services/trains/trains-api.model';
 import { ToasterService } from '../../../../../core/services/toaster.service';
@@ -102,7 +103,7 @@ export class TrainUpsertComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = null;
 
-    const request$ = this.isEditMode
+    const request$: Observable<unknown> = this.isEditMode
       ? this.api.update(this.data.trainId!, command)
       : this.api.create(command);
 

@@ -21,6 +21,8 @@ import { OrderEditComponent } from './orders/order-edit/order-edit.component';
 import { ProductAutocompleteComponent } from './orders/order-edit/product-autocomplete/product-autocomplete.component';
 import { ExchangeRatesComponent } from './finance/exchange-rates/exchange-rates.component';
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
+import { TrainsComponent } from './railway/trains/trains.component';
+import { TrainUpsertComponent } from './railway/trains/train-upsert/train-upsert.component';
 
 
 @NgModule({
@@ -41,6 +43,8 @@ import { AdminSettingsComponent } from './admin-settings/admin-settings.componen
     ProductAutocompleteComponent,
     ExchangeRatesComponent,
     AdminSettingsComponent,
+    TrainsComponent,
+    TrainUpsertComponent,
   ],
   imports: [
     AdminRoutingModule,

@@ -88,7 +88,17 @@
       </a>
 
       <mat-divider></mat-divider>
+      <!-- RAILWAY SECTION -->
+      <div class="nav-section-title">
+        {{ 'ADMIN_PANEL.MENU.RAILWAY' | translate }}
+      </div>
 
+      <a mat-list-item routerLink="/admin/trains" routerLinkActive="active">
+        <mat-icon matListItemIcon>train</mat-icon>
+        <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.TRAINS' | translate }}</span>
+      </a>
+
+      <mat-divider></mat-divider>
       <!-- SYSTEM SECTION -->
       <div class="nav-section-title">
         {{ 'ADMIN_PANEL.MENU.SYSTEM' | translate }}
