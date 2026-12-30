@@ -38,6 +38,53 @@ public static class DynamicDataSeeder
         await SeedExchangeRatesAsync(context);
         await SeedTrainsAsync(context);
         await SeedWagonsAsync(context);
+        await SeedDeparturesAsync(context);
+    }
+
+    
+    private static async Task SeedDeparturesAsync(DatabaseContext context)
+    {
+        if (await context.Departures.AnyAsync())
+            return;
+
+        var trains = await context.Trains.ToDictionaryAsync(t => t.Number, t => t.Id);
+
+       
+        var lines = new (string Train, int From, int To, int DepH, int DepM, int ArrH, int ArrM, decimal Price)[]
+        {
+            ("IC 401", 1, 10, 7, 15, 9, 45, 15.90m),
+            ("IC 402", 10, 1, 16, 30, 19, 0, 15.90m),
+            ("R 1501", 1, 7, 6, 0, 9, 10, 12.40m),
+            ("R 1502", 7, 1, 15, 0, 18, 10, 12.40m),
+            ("R 2201", 4, 11, 8, 20, 12, 0, 18.20m),
+        };
+
+        var today = DateTime.UtcNow.Date;
+
+        for (int day = 1; day <= 14; day++)
+        {
+            var date = today.AddDays(day);
+
+            foreach (var l in lines)
+            {
+                if (!trains.TryGetValue(l.Train, out var trainId))
+                    continue; 
+
+                context.Departures.Add(new DepartureEntity
+                {
+                    TrainId = trainId,
+                    FromStationId = l.From,
+                    ToStationId = l.To,
+                    
+                    DepartureAtUtc = DateTime.SpecifyKind(date.AddHours(l.DepH - 1).AddMinutes(l.DepM), DateTimeKind.Utc),
+                    ArrivalAtUtc = DateTime.SpecifyKind(date.AddHours(l.ArrH - 1).AddMinutes(l.ArrM), DateTimeKind.Utc),
+                    Price = l.Price
+                });
+            }
+        }
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("✅ Dynamic seed: departures added.");
     }
 
     private static async Task SeedProductCategoriesAsync(DatabaseContext context)
