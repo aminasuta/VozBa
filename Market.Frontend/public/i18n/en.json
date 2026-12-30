@@ -249,9 +249,12 @@
     "TABLE": {
       "NUMBER": "Train number",
       "NAME": "Name",
+      "WAGONS": "Wagons",
+      "SEATS": "Seats",
       "ACTIONS": "Actions"
     },
     "ACTIONS": {
+      "WAGONS_TOOLTIP": "Wagons and seats",
       "EDIT_TOOLTIP": "Edit train",
       "DELETE_TOOLTIP": "Delete train"
     },
@@ -274,6 +277,47 @@
       "ERROR_LOAD_LIST": "Trains could not be loaded.",
       "ERROR_LOAD": "Train could not be loaded.",
       "ERROR_DELETE": "Train could not be deleted."
+    }
+  },
+  "WAGONS": {
+    "TITLE": "Wagons",
+    "BACK": "Back to trains",
+    "FILTER_CLASS": "Class",
+    "ALL_CLASSES": "All classes",
+    "CLASS_1": "1st class",
+    "CLASS_2": "2nd class",
+    "NEW_WAGON": "New wagon",
+    "WAGON_NAME": "Wagon {{number}}",
+    "LOADING": "Loading wagons...",
+    "NO_DATA": "This train has no wagons.",
+    "TABLE": {
+      "NUMBER": "Wagon number",
+      "CLASS": "Class",
+      "SEATS": "Seats",
+      "ACTIONS": "Actions"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Edit wagon",
+      "DELETE_TOOLTIP": "Delete wagon"
+    },
+    "FORM": {
+      "CREATE_TITLE": "New wagon",
+      "EDIT_TITLE": "Edit wagon",
+      "NUMBER": "Wagon number",
+      "CLASS": "Class",
+      "SEAT_COUNT": "Number of seats",
+      "SEATS_REDUCED_WARNING": "You are reducing the seats: the seats with the highest numbers will be removed.",
+      "CANCEL": "Cancel",
+      "SAVE": "Save",
+      "UPDATE": "Save changes"
+    },
+    "MESSAGES": {
+      "CREATED": "Wagon added, seats created.",
+      "UPDATED": "Wagon updated.",
+      "DELETED": "Wagon {{number}} deleted.",
+      "ERROR_LOAD_LIST": "Wagons could not be loaded.",
+      "ERROR_LOAD": "Wagons could not be loaded.",
+      "ERROR_DELETE": "Wagon could not be deleted."
     }
   },
   "ADMIN_SETTINGS": {

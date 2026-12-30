@@ -593,6 +593,38 @@ namespace Market.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Railway.SeatEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Number")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WagonId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WagonId", "Number")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("Seats", (string)null);
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Railway.StationEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -785,6 +817,41 @@ namespace Market.Infrastructure.Migrations
                     b.ToTable("Trains", (string)null);
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Railway.WagonEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Class")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Number")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TrainId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TrainId", "Number")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("Wagons", (string)null);
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Sales.OrderEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -963,6 +1030,28 @@ namespace Market.Infrastructure.Migrations
                     b.Navigation("DefaultCurrency");
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Railway.SeatEntity", b =>
+                {
+                    b.HasOne("Market.Domain.Entities.Railway.WagonEntity", "Wagon")
+                        .WithMany("Seats")
+                        .HasForeignKey("WagonId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Wagon");
+                });
+
+            modelBuilder.Entity("Market.Domain.Entities.Railway.WagonEntity", b =>
+                {
+                    b.HasOne("Market.Domain.Entities.Railway.TrainEntity", "Train")
+                        .WithMany("Wagons")
+                        .HasForeignKey("TrainId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Train");
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Sales.OrderEntity", b =>
                 {
                     b.HasOne("Market.Domain.Entities.Identity.MarketUserEntity", "MarketUser")
@@ -1013,6 +1102,16 @@ namespace Market.Infrastructure.Migrations
                     b.Navigation("FavoriteProducts");
 
                     b.Navigation("RefreshTokens");
+                });
+
+            modelBuilder.Entity("Market.Domain.Entities.Railway.TrainEntity", b =>
+                {
+                    b.Navigation("Wagons");
+                });
+
+            modelBuilder.Entity("Market.Domain.Entities.Railway.WagonEntity", b =>
+                {
+                    b.Navigation("Seats");
                 });
 
             modelBuilder.Entity("Market.Domain.Entities.Sales.OrderEntity", b =>

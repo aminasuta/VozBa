@@ -1,0 +1,73 @@
+<h2 mat-dialog-title>
+  {{ (isEditMode ? 'WAGONS.FORM.EDIT_TITLE' : 'WAGONS.FORM.CREATE_TITLE') | translate }}
+</h2>
+
+<mat-dialog-content>
+  @if (form) {
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" id="wagon-form">
+    @if (errorMessage) {
+    <div class="error-banner">
+      <mat-icon>error</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+    }
+
+    <!-- Wagon number -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'WAGONS.FORM.NUMBER' | translate }}</mat-label>
+      <input matInput type="number" formControlName="number" />
+      <mat-hint>1 – {{ maxNumber }}</mat-hint>
+      <mat-error><app-fit-field-error [control]="form.controls.number" /></mat-error>
+    </mat-form-field>
+
+    <!-- Class -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'WAGONS.FORM.CLASS' | translate }}</mat-label>
+      <mat-select formControlName="class">
+        @for (c of classes; track c) {
+        <mat-option [value]="c">{{ 'WAGONS.CLASS_' + c | translate }}</mat-option>
+        }
+      </mat-select>
+      <mat-error><app-fit-field-error [control]="form.controls.class" /></mat-error>
+    </mat-form-field>
+
+    <!-- Seat count -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'WAGONS.FORM.SEAT_COUNT' | translate }}</mat-label>
+      <input matInput type="number" formControlName="seatCount" />
+      <mat-hint>1 – {{ maxSeats }}</mat-hint>
+      <mat-error><app-fit-field-error [control]="form.controls.seatCount" /></mat-error>
+    </mat-form-field>
+
+    @if (seatsReduced) {
+    <div class="warning-banner">
+      <mat-icon>warning</mat-icon>
+      <span>{{ 'WAGONS.FORM.SEATS_REDUCED_WARNING' | translate }}</span>
+    </div>
+    }
+  </form>
+  }
+
+  @if (isLoading && !form) {
+  <div class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="isLoading">
+    <mat-icon>close</mat-icon>
+    {{ 'WAGONS.FORM.CANCEL' | translate }}
+  </button>
+
+  <button mat-raised-button color="primary" type="submit" form="wagon-form"
+          [disabled]="!form || form.invalid || isLoading">
+    @if (isLoading) {
+    <mat-spinner diameter="20"></mat-spinner>
+    } @else {
+    <mat-icon>{{ isEditMode ? 'edit' : 'save' }}</mat-icon>
+    }
+    {{ (isEditMode ? 'WAGONS.FORM.UPDATE' : 'WAGONS.FORM.SAVE') | translate }}
+  </button>
+</mat-dialog-actions>

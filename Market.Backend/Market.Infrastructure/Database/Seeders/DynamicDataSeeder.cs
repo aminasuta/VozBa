@@ -37,6 +37,7 @@ public static class DynamicDataSeeder
         await SeedPromotionsAsync(context);
         await SeedExchangeRatesAsync(context);
         await SeedTrainsAsync(context);
+        await SeedWagonsAsync(context);
     }
 
     private static async Task SeedProductCategoriesAsync(DatabaseContext context)
@@ -94,7 +95,40 @@ public static class DynamicDataSeeder
             Console.WriteLine("✅ Dynamic seed: trains added.");
         }
     }
+    /// <summary>
+    /// Every demo train gets 3 wagons: one first class (40 seats) and two second class (60 seats).
+    /// </summary>
+    private static async Task SeedWagonsAsync(DatabaseContext context)
+    {
+        if (!await context.Wagons.AnyAsync())
+        {
+            var trainIds = await context.Trains.Select(t => t.Id).ToListAsync();
 
+            foreach (var trainId in trainIds)
+            {
+                context.Wagons.AddRange(
+                    CreateWagon(trainId, number: 1, wagonClass: 1, seatCount: 40),
+                    CreateWagon(trainId, number: 2, wagonClass: 2, seatCount: 60),
+                    CreateWagon(trainId, number: 3, wagonClass: 2, seatCount: 60));
+            }
+
+            await context.SaveChangesAsync();
+            Console.WriteLine("✅ Dynamic seed: wagons and seats added.");
+        }
+    }
+
+    private static WagonEntity CreateWagon(int trainId, int number, int wagonClass, int seatCount)
+    {
+        return new WagonEntity
+        {
+            TrainId = trainId,
+            Number = number,
+            Class = wagonClass,
+            Seats = Enumerable.Range(1, seatCount)
+                .Select(n => new SeatEntity { Number = n })
+                .ToList()
+        };
+    }
     /// <summary>
     /// Kreira demo korisnike ako ih još nema u bazi.
     /// Uloge i IsEnabled se postavljaju eksplicitno (baza nema default vrijednosti za njih).

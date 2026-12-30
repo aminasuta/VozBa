@@ -19,7 +19,9 @@ public sealed class ListTrainsQueryHandler(IAppDbContext ctx)
             {
                 Id = x.Id,
                 Number = x.Number,
-                Name = x.Name
+                Name = x.Name,
+                WagonCount = x.Wagons.Count(),
+                SeatCount = x.Wagons.SelectMany(w => w.Seats).Count()
             });
 
         return await PageResult<ListTrainsQueryDto>.FromQueryableAsync(projected, request.Paging, ct);
