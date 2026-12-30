@@ -17,6 +17,8 @@ export interface ListTrainsQueryDto {
   id: number;
   number: string;
   name: string;
+  wagonCount: number;
+  seatCount: number;
 }
 
 export type ListTrainsResponse = PageResult<ListTrainsQueryDto>;

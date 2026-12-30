@@ -14,7 +14,7 @@ import {PromotionUpsertComponent} from './catalogs/promotions/promotion-upsert/p
 import {OrderEditComponent} from './orders/order-edit/order-edit.component';
 import {ExchangeRatesComponent} from './finance/exchange-rates/exchange-rates.component';
 import {unsavedChangesGuard} from '../shared/guards/unsaved-changes.guard';
-
+import { WagonsComponent } from './railway/wagons/wagons.component';
 const routes: Routes = [
   {
     path: '',
@@ -75,6 +75,10 @@ const routes: Routes = [
       {
         path: 'trains',
         component: TrainsComponent,
+      },
+      {
+        path: 'trains/:trainId/wagons',
+        component: WagonsComponent,
       },
       // POSTAVKE APLIKACIJE (prazna stranica – ovdje idu postavke vaše aplikacije)
       {

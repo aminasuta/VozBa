@@ -23,7 +23,8 @@ import { ExchangeRatesComponent } from './finance/exchange-rates/exchange-rates.
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
 import { TrainsComponent } from './railway/trains/trains.component';
 import { TrainUpsertComponent } from './railway/trains/train-upsert/train-upsert.component';
-
+import { WagonsComponent } from './railway/wagons/wagons.component';
+import { WagonUpsertComponent } from './railway/wagons/wagon-upsert/wagon-upsert.component';
 
 @NgModule({
   declarations: [
@@ -45,6 +46,8 @@ import { TrainUpsertComponent } from './railway/trains/train-upsert/train-upsert
     AdminSettingsComponent,
     TrainsComponent,
     TrainUpsertComponent,
+    WagonsComponent,
+    WagonUpsertComponent,
   ],
   imports: [
     AdminRoutingModule,

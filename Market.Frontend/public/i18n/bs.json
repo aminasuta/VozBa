@@ -250,9 +250,12 @@
     "TABLE": {
       "NUMBER": "Broj voza",
       "NAME": "Naziv",
+      "WAGONS": "Vagoni",
+      "SEATS": "Mjesta",
       "ACTIONS": "Akcije"
     },
     "ACTIONS": {
+      "WAGONS_TOOLTIP": "Vagoni i mjesta",
       "EDIT_TOOLTIP": "Uredi voz",
       "DELETE_TOOLTIP": "Obriši voz"
     },
@@ -275,6 +278,47 @@
       "ERROR_LOAD_LIST": "Vozove nije moguće učitati.",
       "ERROR_LOAD": "Voz nije moguće učitati.",
       "ERROR_DELETE": "Voz nije moguće obrisati."
+    }
+  },
+  "WAGONS": {
+    "TITLE": "Vagoni",
+    "BACK": "Nazad na vozove",
+    "FILTER_CLASS": "Razred",
+    "ALL_CLASSES": "Svi razredi",
+    "CLASS_1": "1. razred",
+    "CLASS_2": "2. razred",
+    "NEW_WAGON": "Novi vagon",
+    "WAGON_NAME": "Vagon {{number}}",
+    "LOADING": "Učitavanje vagona...",
+    "NO_DATA": "Ovaj voz nema vagona.",
+    "TABLE": {
+      "NUMBER": "Broj vagona",
+      "CLASS": "Razred",
+      "SEATS": "Broj mjesta",
+      "ACTIONS": "Akcije"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Uredi vagon",
+      "DELETE_TOOLTIP": "Obriši vagon"
+    },
+    "FORM": {
+      "CREATE_TITLE": "Novi vagon",
+      "EDIT_TITLE": "Uredi vagon",
+      "NUMBER": "Broj vagona",
+      "CLASS": "Razred",
+      "SEAT_COUNT": "Broj mjesta",
+      "SEATS_REDUCED_WARNING": "Smanjujete broj mjesta: obrisat će se sjedišta s najvećim brojevima.",
+      "CANCEL": "Otkaži",
+      "SAVE": "Sačuvaj",
+      "UPDATE": "Spremi izmjene"
+    },
+    "MESSAGES": {
+      "CREATED": "Vagon je dodan, sjedišta su kreirana.",
+      "UPDATED": "Vagon je izmijenjen.",
+      "DELETED": "Vagon {{number}} je obrisan.",
+      "ERROR_LOAD_LIST": "Vagone nije moguće učitati.",
+      "ERROR_LOAD": "Vagon nije moguće učitati.",
+      "ERROR_DELETE": "Vagon nije moguće obrisati."
     }
   },
   "ADMIN_SETTINGS": {

@@ -72,6 +72,27 @@
         <td mat-cell *matCellDef="let train">{{ train.name }}</td>
       </ng-container>
 
+  
+      <ng-container matColumnDef="wagons">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <mat-icon class="header-icon">view_week</mat-icon>
+            {{ 'TRAINS.TABLE.WAGONS' | translate }}
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let train">{{ train.wagonCount }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="seats">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <mat-icon class="header-icon">event_seat</mat-icon>
+            {{ 'TRAINS.TABLE.SEATS' | translate }}
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let train">{{ train.seatCount }}</td>
+      </ng-container>
+
       <!-- Actions -->
       <ng-container matColumnDef="actions">
         <th mat-header-cell *matHeaderCellDef>
@@ -82,6 +103,11 @@
         </th>
         <td mat-cell *matCellDef="let train">
           <div class="action-buttons">
+            <!-- NEW: go to the wagons of this train -->
+            <button mat-icon-button [routerLink]="['/admin/trains', train.id, 'wagons']"
+                    [matTooltip]="'TRAINS.ACTIONS.WAGONS_TOOLTIP' | translate" class="action-btn">
+              <mat-icon>view_week</mat-icon>
+            </button>
             <button mat-icon-button color="primary" (click)="onEdit(train)"
                     [matTooltip]="'TRAINS.ACTIONS.EDIT_TOOLTIP' | translate" class="action-btn edit-btn">
               <mat-icon>edit</mat-icon>

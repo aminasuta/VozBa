@@ -27,8 +27,7 @@ export class TrainsComponent
   private toaster = inject(ToasterService);
   private dialogHelper = inject(DialogHelperService);
   private translate = inject(TranslateService);
-
-  displayedColumns: string[] = ['number', 'name', 'actions'];
+  displayedColumns: string[] = ['number', 'name', 'wagons', 'seats', 'actions'];
 
   constructor() {
     super();
