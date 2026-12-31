@@ -593,6 +593,53 @@ namespace Market.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Railway.DepartureEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ArrivalAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DepartureAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("FromStationId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("decimal(8,2)");
+
+                    b.Property<int>("ToStationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TrainId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ToStationId");
+
+                    b.HasIndex("TrainId");
+
+                    b.HasIndex("FromStationId", "ToStationId", "DepartureAtUtc");
+
+                    b.ToTable("Departures", (string)null);
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Railway.SeatEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1028,6 +1075,33 @@ namespace Market.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("DefaultCurrency");
+                });
+
+            modelBuilder.Entity("Market.Domain.Entities.Railway.DepartureEntity", b =>
+                {
+                    b.HasOne("Market.Domain.Entities.Railway.StationEntity", "FromStation")
+                        .WithMany()
+                        .HasForeignKey("FromStationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Market.Domain.Entities.Railway.StationEntity", "ToStation")
+                        .WithMany()
+                        .HasForeignKey("ToStationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Market.Domain.Entities.Railway.TrainEntity", "Train")
+                        .WithMany()
+                        .HasForeignKey("TrainId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FromStation");
+
+                    b.Navigation("ToStation");
+
+                    b.Navigation("Train");
                 });
 
             modelBuilder.Entity("Market.Domain.Entities.Railway.SeatEntity", b =>

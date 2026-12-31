@@ -25,7 +25,8 @@ import { TrainsComponent } from './railway/trains/trains.component';
 import { TrainUpsertComponent } from './railway/trains/train-upsert/train-upsert.component';
 import { WagonsComponent } from './railway/wagons/wagons.component';
 import { WagonUpsertComponent } from './railway/wagons/wagon-upsert/wagon-upsert.component';
-
+import { DeparturesComponent } from './railway/departures/departures.component';
+import { DepartureUpsertComponent } from './railway/departures/departure-upsert/departure-upsert.component';
 @NgModule({
   declarations: [
     ProductsComponent,
@@ -48,6 +49,8 @@ import { WagonUpsertComponent } from './railway/wagons/wagon-upsert/wagon-upsert
     TrainUpsertComponent,
     WagonsComponent,
     WagonUpsertComponent,
+    DeparturesComponent,
+    DepartureUpsertComponent,
   ],
   imports: [
     AdminRoutingModule,

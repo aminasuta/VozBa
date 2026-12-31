@@ -1,0 +1,113 @@
+<h2 mat-dialog-title>
+  {{ (isEditMode ? 'DEPARTURES.FORM.EDIT_TITLE' : 'DEPARTURES.FORM.CREATE_TITLE') | translate }}
+</h2>
+
+<mat-dialog-content>
+  @if (form) {
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" id="departure-form">
+    @if (errorMessage) {
+    <div class="error-banner">
+      <mat-icon>error</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+    }
+
+    <!-- Train -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'DEPARTURES.FORM.TRAIN' | translate }}</mat-label>
+      <mat-select formControlName="trainId">
+        @for (t of trains; track t.id) {
+        <mat-option [value]="t.id">{{ t.number }} – {{ t.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error><app-fit-field-error [control]="form.controls.trainId" /></mat-error>
+    </mat-form-field>
+
+    <!-- Stations -->
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'DEPARTURES.FORM.FROM' | translate }}</mat-label>
+        <mat-select formControlName="fromStationId">
+          @for (s of stations; track s.id) {
+          <mat-option [value]="s.id">{{ s.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-error><app-fit-field-error [control]="form.controls.fromStationId" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'DEPARTURES.FORM.TO' | translate }}</mat-label>
+        <mat-select formControlName="toStationId" [errorStateMatcher]="sameStationsMatcher">
+          @for (s of stations; track s.id) {
+          <mat-option [value]="s.id">{{ s.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>
+          @if (form.hasError('sameStations')) {
+          {{ 'DEPARTURES.ERRORS.SAME_STATIONS' | translate }}
+          } @else {
+          <app-fit-field-error [control]="form.controls.toStationId" />
+          }
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Date -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'DEPARTURES.FORM.DATE' | translate }}</mat-label>
+      <input matInput [matDatepicker]="datePicker" formControlName="date" [min]="today" />
+      <mat-datepicker-toggle matIconSuffix [for]="datePicker"></mat-datepicker-toggle>
+      <mat-datepicker #datePicker></mat-datepicker>
+      <mat-error><app-fit-field-error [control]="form.controls.date" /></mat-error>
+    </mat-form-field>
+
+    <!-- Times -->
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'DEPARTURES.FORM.DEPARTURE_TIME' | translate }}</mat-label>
+        <input matInput formControlName="departureTime" placeholder="07:15" maxlength="5" autocomplete="off" />
+        <mat-hint>HH:mm</mat-hint>
+        <mat-error><app-fit-field-error [control]="form.controls.departureTime" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'DEPARTURES.FORM.ARRIVAL_TIME' | translate }}</mat-label>
+        <input matInput formControlName="arrivalTime" placeholder="09:45" maxlength="5" autocomplete="off" />
+        <mat-hint>{{ (arrivesNextDay ? 'DEPARTURES.FORM.NEXT_DAY' : 'HH:mm') | translate }}</mat-hint>
+        <mat-error><app-fit-field-error [control]="form.controls.arrivalTime" /></mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Price -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'DEPARTURES.FORM.PRICE' | translate }}</mat-label>
+      <input matInput type="number" step="0.01" formControlName="price" />
+      <span matTextSuffix>KM</span>
+      <mat-error><app-fit-field-error [control]="form.controls.price" /></mat-error>
+    </mat-form-field>
+  </form>
+  }
+
+  @if (isLoading && !form) {
+  <div class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="isLoading">
+    <mat-icon>close</mat-icon>
+    {{ 'DEPARTURES.FORM.CANCEL' | translate }}
+  </button>
+
+  <button mat-raised-button color="primary" type="submit" form="departure-form"
+          [disabled]="!form || form.invalid || isLoading">
+    @if (isLoading) {
+    <mat-spinner diameter="20"></mat-spinner>
+    } @else {
+    <mat-icon>{{ isEditMode ? 'edit' : 'save' }}</mat-icon>
+    }
+    {{ (isEditMode ? 'DEPARTURES.FORM.UPDATE' : 'DEPARTURES.FORM.SAVE') | translate }}
+  </button>
+</mat-dialog-actions>

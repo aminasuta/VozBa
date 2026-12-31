@@ -21,7 +21,7 @@ public interface IAppDbContext
     DbSet<AppSettingsEntity> AppSettings { get; }
     DbSet<WagonEntity> Wagons { get; }
     DbSet<SeatEntity> Seats { get; }
-
+    DbSet<DepartureEntity> Departures { get; }
     DbSet<CurrencyEntity> Currencies { get; }
     DbSet<ExchangeRateEntity> ExchangeRates { get; }
 
