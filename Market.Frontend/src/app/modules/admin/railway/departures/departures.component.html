@@ -1,0 +1,175 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <div class="header-card-content">
+      <div class="title-section">
+        <div class="title-icon">
+          <mat-icon>schedule</mat-icon>
+        </div>
+        <h1>{{ 'DEPARTURES.TITLE' | translate }}</h1>
+      </div>
+
+      <div class="actions-container">
+        <!-- From station -->
+        <mat-form-field class="search-field" appearance="fill">
+          <mat-label>{{ 'DEPARTURES.FILTER_FROM' | translate }}</mat-label>
+          <mat-select [(value)]="request.fromStationId" (selectionChange)="onFilterChange()">
+            <mat-option [value]="null">{{ 'DEPARTURES.ALL_STATIONS' | translate }}</mat-option>
+            @for (s of stations; track s.id) {
+            <mat-option [value]="s.id">{{ s.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <!-- To station -->
+        <mat-form-field class="search-field" appearance="fill">
+          <mat-label>{{ 'DEPARTURES.FILTER_TO' | translate }}</mat-label>
+          <mat-select [(value)]="request.toStationId" (selectionChange)="onFilterChange()">
+            <mat-option [value]="null">{{ 'DEPARTURES.ALL_STATIONS' | translate }}</mat-option>
+            @for (s of stations; track s.id) {
+            <mat-option [value]="s.id">{{ s.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Date -->
+        <mat-form-field class="search-field" appearance="fill">
+          <mat-label>{{ 'DEPARTURES.FILTER_DATE' | translate }}</mat-label>
+          <input matInput [matDatepicker]="filterPicker" [value]="selectedDate"
+                 (dateChange)="onDateChange($event.value)" />
+          <mat-datepicker-toggle matIconSuffix [for]="filterPicker"></mat-datepicker-toggle>
+          <mat-datepicker #filterPicker></mat-datepicker>
+        </mat-form-field>
+
+        @if (hasFilters) {
+        <button mat-stroked-button (click)="clearFilters()">
+          <mat-icon>filter_alt_off</mat-icon>
+          {{ 'DEPARTURES.CLEAR_FILTERS' | translate }}
+        </button>
+        }
+
+        <button mat-raised-button color="primary" (click)="onCreate()" class="add-button">
+          <mat-icon>add</mat-icon>
+          <span>{{ 'DEPARTURES.NEW_DEPARTURE' | translate }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  @if (isLoading) {
+  <div class="loading-container">
+    <mat-spinner diameter="48" color="primary"></mat-spinner>
+    <p>{{ 'DEPARTURES.LOADING' | translate }}</p>
+  </div>
+  }
+
+  @if (!isLoading && errorMessage) {
+  <div class="error-container">
+    <mat-icon>error_outline</mat-icon>
+    <p>{{ errorMessage }}</p>
+  </div>
+  }
+
+  @if (!isLoading && !errorMessage) {
+  <div class="table-card">
+    <table mat-table [dataSource]="items">
+      <!-- Date -->
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <mat-icon class="header-icon">event</mat-icon>
+            {{ 'DEPARTURES.TABLE.DATE' | translate }}
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let d">
+          <span class="category-name">{{ d.departureAtUtc | date:'dd.MM.yyyy' }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Time -->
+      <ng-container matColumnDef="time">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <mat-icon class="header-icon">schedule</mat-icon>
+            {{ 'DEPARTURES.TABLE.TIME' | translate }}
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let d">
+          {{ d.departureAtUtc | date:'HH:mm' }} – {{ d.arrivalAtUtc | date:'HH:mm' }}
+        </td>
+      </ng-container>
+
+      <!-- Route -->
+      <ng-container matColumnDef="route">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <mat-icon class="header-icon">alt_route</mat-icon>
+            {{ 'DEPARTURES.TABLE.ROUTE' | translate }}
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let d">{{ d.fromStationName }} → {{ d.toStationName }}</td>
+      </ng-container>
+
+      <!-- Train -->
+      <ng-container matColumnDef="train">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <mat-icon class="header-icon">train</mat-icon>
+            {{ 'DEPARTURES.TABLE.TRAIN' | translate }}
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let d">{{ d.trainNumber }}</td>
+      </ng-container>
+
+      <!-- Price -->
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <mat-icon class="header-icon">payments</mat-icon>
+            {{ 'DEPARTURES.TABLE.PRICE' | translate }}
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let d">{{ d.price | number:'1.2-2' }} KM</td>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <mat-icon class="header-icon">settings</mat-icon>
+            {{ 'DEPARTURES.TABLE.ACTIONS' | translate }}
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let d">
+          <div class="action-buttons">
+            <button mat-icon-button color="primary" (click)="onEdit(d)"
+                    [matTooltip]="'DEPARTURES.ACTIONS.EDIT_TOOLTIP' | translate" class="action-btn edit-btn">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="onDelete(d)"
+                    [matTooltip]="'DEPARTURES.ACTIONS.DELETE_TOOLTIP' | translate" class="action-btn delete-btn">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns" class="data-row"></tr>
+
+      <tr class="mat-row no-data-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+          <div class="no-data-content">
+            <mat-icon>inbox</mat-icon>
+            <p>{{ (hasFilters ? 'DEPARTURES.NO_DATA_FILTER' : 'DEPARTURES.NO_DATA') | translate }}</p>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="paginator-wrapper">
+      <app-fit-paginator-bar [vm]="this"></app-fit-paginator-bar>
+    </div>
+  </div>
+  }
+</div>

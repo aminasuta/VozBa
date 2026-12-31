@@ -235,7 +235,8 @@
       "PROMOTIONS": "Promotions",
       "EXCHANGE_RATES": "Exchange rates",
       "RAILWAY": "RAILWAY",
-      "TRAINS": "Trains"
+      "TRAINS": "Trains",
+      "DEPARTURES": "Departures"
     }
   },
   "TRAINS": {
@@ -318,6 +319,56 @@
       "ERROR_LOAD_LIST": "Wagons could not be loaded.",
       "ERROR_LOAD": "Wagons could not be loaded.",
       "ERROR_DELETE": "Wagon could not be deleted."
+    }
+  },
+  "DEPARTURES": {
+    "TITLE": "Departures (timetable)",
+    "FILTER_FROM": "From station",
+    "FILTER_TO": "To station",
+    "FILTER_DATE": "Date",
+    "ALL_STATIONS": "All stations",
+    "CLEAR_FILTERS": "Clear filters",
+    "NEW_DEPARTURE": "New departure",
+    "LOADING": "Loading departures...",
+    "NO_DATA": "There are no departures in the timetable.",
+    "NO_DATA_FILTER": "No departures match the filters.",
+    "TABLE": {
+      "DATE": "Date",
+      "TIME": "Departure – arrival",
+      "ROUTE": "Route",
+      "TRAIN": "Train",
+      "PRICE": "Price",
+      "ACTIONS": "Actions"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Edit departure",
+      "DELETE_TOOLTIP": "Delete departure"
+    },
+    "FORM": {
+      "CREATE_TITLE": "New departure",
+      "EDIT_TITLE": "Edit departure",
+      "TRAIN": "Train",
+      "FROM": "From station",
+      "TO": "To station",
+      "DATE": "Departure date",
+      "DEPARTURE_TIME": "Departure time",
+      "ARRIVAL_TIME": "Arrival time",
+      "NEXT_DAY": "Arrives the next day",
+      "PRICE": "Ticket price",
+      "CANCEL": "Cancel",
+      "SAVE": "Save",
+      "UPDATE": "Save changes"
+    },
+    "ERRORS": {
+      "SAME_STATIONS": "The departure and destination stations must be different."
+    },
+    "MESSAGES": {
+      "CREATED": "Departure added.",
+      "UPDATED": "Departure updated.",
+      "DELETED": "Departure deleted.",
+      "ERROR_LOAD_LIST": "Departures could not be loaded.",
+      "ERROR_LOAD": "Departure could not be loaded.",
+      "ERROR_DELETE": "Departure could not be deleted."
     }
   },
   "ADMIN_SETTINGS": {

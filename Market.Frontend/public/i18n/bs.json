@@ -235,8 +235,8 @@
       "PROMOTIONS": "Promocije",
       "EXCHANGE_RATES": "Kursna lista",
       "RAILWAY": "ŽELJEZNICA",
-      "TRAINS": "Vozovi"
-
+      "TRAINS": "Vozovi",
+      "DEPARTURES": "Polasci"
     }
   },
   "TRAINS": {
@@ -319,6 +319,56 @@
       "ERROR_LOAD_LIST": "Vagone nije moguće učitati.",
       "ERROR_LOAD": "Vagon nije moguće učitati.",
       "ERROR_DELETE": "Vagon nije moguće obrisati."
+    }
+  },
+  "DEPARTURES": {
+    "TITLE": "Polasci (red vožnje)",
+    "FILTER_FROM": "Polazna stanica",
+    "FILTER_TO": "Odredišna stanica",
+    "FILTER_DATE": "Datum",
+    "ALL_STATIONS": "Sve stanice",
+    "CLEAR_FILTERS": "Očisti filtere",
+    "NEW_DEPARTURE": "Novi polazak",
+    "LOADING": "Učitavanje polazaka...",
+    "NO_DATA": "Nema polazaka u redu vožnje.",
+    "NO_DATA_FILTER": "Nema polazaka za zadane filtere.",
+    "TABLE": {
+      "DATE": "Datum",
+      "TIME": "Polazak – dolazak",
+      "ROUTE": "Relacija",
+      "TRAIN": "Voz",
+      "PRICE": "Cijena",
+      "ACTIONS": "Akcije"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Uredi polazak",
+      "DELETE_TOOLTIP": "Obriši polazak"
+    },
+    "FORM": {
+      "CREATE_TITLE": "Novi polazak",
+      "EDIT_TITLE": "Uredi polazak",
+      "TRAIN": "Voz",
+      "FROM": "Polazna stanica",
+      "TO": "Odredišna stanica",
+      "DATE": "Datum polaska",
+      "DEPARTURE_TIME": "Vrijeme polaska",
+      "ARRIVAL_TIME": "Vrijeme dolaska",
+      "NEXT_DAY": "Dolazak sljedeći dan",
+      "PRICE": "Cijena karte",
+      "CANCEL": "Otkaži",
+      "SAVE": "Sačuvaj",
+      "UPDATE": "Spremi izmjene"
+    },
+    "ERRORS": {
+      "SAME_STATIONS": "Polazna i odredišna stanica moraju biti različite."
+    },
+    "MESSAGES": {
+      "CREATED": "Polazak je dodan.",
+      "UPDATED": "Polazak je izmijenjen.",
+      "DELETED": "Polazak je obrisan.",
+      "ERROR_LOAD_LIST": "Polaske nije moguće učitati.",
+      "ERROR_LOAD": "Polazak nije moguće učitati.",
+      "ERROR_DELETE": "Polazak nije moguće obrisati."
     }
   },
   "ADMIN_SETTINGS": {
